@@ -1,0 +1,51 @@
+#include <stdint.h>
+
+/* 1. Define the Hardware Layout (The Struct) */
+typedef struct {
+    volatile uint32_t MODER;   // Mode register
+    volatile uint32_t OTYPER;
+    volatile uint32_t OSPEEDR;
+    volatile uint32_t PUPDR;
+    volatile uint32_t IDR;
+    volatile uint32_t ODR;     // Output Data register
+} GPIO_TypeDef;
+
+typedef struct {
+    volatile uint32_t CR;
+    volatile uint32_t AHB1ENR; // AHB1 Peripheral Clock Enable
+} RCC_TypeDef;
+
+/* 2. Define Base Addresses */
+#define RCC_BASE    0x40023800UL
+#define GPIOA_BASE  0x40020000UL
+
+/* 3. Map Pointers to Addresses */
+#define RCC    ((RCC_TypeDef *) RCC_BASE)
+#define GPIOA  ((GPIO_TypeDef *) GPIOA_BASE)
+
+int main(void) {
+    /* Step A: Enable Clock for GPIOA */
+    /* Accessing RCC register via pointer */
+    RCC->AHB1ENR |= (1 << 0); 
+    
+    /* Step B: Configure PA5 as Output */
+    /* Clear bits 10 and 11, then set bit 10 to '1' (General Purpose Output) */
+    GPIOA->MODER &= ~(3 << 10); 
+    GPIOA->MODER |=  (1 << 10); 
+    
+    while(1) {
+        /* Step C: Toggle LED */
+        
+        // Set Pin 5 High (Turn On)
+        GPIOA->ODR |= (1 << 5); 
+        
+        // Simple delay loop
+        for(int i = 0; i < 100000; i++); 
+        
+        // Set Pin 5 Low (Turn Off)
+        GPIOA->ODR &= ~(1 << 5);
+        
+        // Simple delay loop
+        for(int i = 0; i < 100000; i++); 
+    }
+}
