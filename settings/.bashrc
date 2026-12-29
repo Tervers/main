@@ -121,15 +121,16 @@ if ! shopt -oq posix; then
   fi
 fi
 
-
-# Asus Laptop keyboard backlight controls
-alias kb0='sudo brightnessctl --device='asus::kbd_backlight' s 0'
-alias kb1='sudo brightnessctl --device='asus::kbd_backlight' s 1'
-alias kb2='sudo brightnessctl --device='asus::kbd_backlight' s 2'
-alias kb3='sudo brightnessctl --device='asus::kbd_backlight' s 3'
+alias espcli='source "/home/tervs/.espressif/tools/activate_idf_v6.1.sh"'
 
 # Created by `pipx` on 2025-08-23 01:12:01
 export PATH="$PATH:/home/tervs/.local/bin"
+
+ytdl() {
+	cd ~/Music/;
+	./yt-dlp_linux -x --audio-format mp3 --audio-quality 0 "$1";
+	thunar .;
+}
 
 addnotes() {
     cd ~/main/;
