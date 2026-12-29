@@ -1,0 +1,7 @@
+#server:
+#install tigervnc-scraping-server dbus-x11
+tigervncpasswd #or vncpasswd
+x0vncserver -display :0 -PasswordFile ~/.vnc/passwd -AlwaysShared -AcceptSetDesktopSize=0 -Geometry 1920x1080
+#client
+ssh -L 5900:localhost:5900 -N -f <USER>@<SERVER_IP_ADDRESS>
+vncviewer localhost:5900
