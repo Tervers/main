@@ -1,8 +1,19 @@
 #server:
 #install tigervnc-standalone-server tigervnc-scraping-server dbus-x11 (scraping-server controls both screens)
+#for own/split screen on private network
+tigervncserver -localhost no :1
+#for own/split screen on public network
+mkdir -p ~/.config/tigervnc
+echo '$session="xfce";' > ~/.config/tigervnc/config.pl
+tigervncserver -localhost yes :1
+#for scraping
 tigervncpasswd #or vncpasswd
 x0vncserver -display :0 -PasswordFile ~/.vnc/passwd -AlwaysShared -AcceptSetDesktopSize=0 -Geometry 1920x1080
 #client:
 #install tigervnc-viewer
-ssh -L 5900:localhost:5900 -N -f <USER>@<SERVER_IP_ADDRESS>
+#for own/split screen
+ssh -L 5901:localhost:5901 <user>@<server>
+vncviewer localhost:1
+#for scraping
+ssh -L 5900:localhost:5900 -N -f <user>@<server>
 vncviewer localhost:5900
