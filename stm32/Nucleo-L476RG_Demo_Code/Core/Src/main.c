@@ -46,6 +46,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 __IO uint32_t BspButtonState = BUTTON_RELEASED;
+// __IO is an ARM CMSIS preprocessor macro equivalent to volitile
 
 /* USER CODE BEGIN PV */
 
